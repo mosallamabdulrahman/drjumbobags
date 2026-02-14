@@ -43,7 +43,7 @@ const [isPlaying, setIsPlaying] = useState(false);
         <Link to="/contact">
           <Button
             variant="outline"
-            className="text-white border-white hover:bg-white hover:text-slate-800"
+            className="price-order text-white border-white hover:bg-white"
           >
             طلب عرض سعر
           </Button>
