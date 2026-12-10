@@ -71,3 +71,32 @@ jobs:
           name: DrJumboBags-iOS-IPA
           path: DrJumboBags-unsigned.ipa
           retention-days: 30
+
+      - name: Build iOS Simulator app (for Appetize.io)
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ios/build-sim \
+            ARCHS=x86_64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package Simulator app zip
+        run: |
+          SIM_APP=ios/build-sim/Build/Products/Debug-iphonesimulator/App.app
+          ls -d "$SIM_APP"
+          rm -f DrJumboBags-simulator.zip
+          cd "$(dirname "$SIM_APP")" && zip -qry "$GITHUB_WORKSPACE/DrJumboBags-simulator.zip" App.app
+          cd "$GITHUB_WORKSPACE" && ls -lh DrJumboBags-simulator.zip
+
+      - name: Upload Simulator zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DrJumboBags-iOS-Simulator
+          path: DrJumboBags-simulator.zip
+          retention-days: 30
