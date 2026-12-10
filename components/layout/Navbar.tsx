@@ -10,10 +10,26 @@ const Navbar: React.FC = () => {
     { name: 'الرئيسية', path: '/' },
     { name: 'عن الشركة', path: '/about' },
     { name: 'منتجاتنا', path: '/products' },
+    { name: 'فيديوهاتنا', path: '/#videos' },
     { name: 'تواصل معنا', path: '/contact' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => {
+    if (path.includes('#')) {
+      return location.pathname === '/' && location.hash === '#videos';
+    }
+    return location.pathname === path && !location.hash;
+  };
+
+  const handleLinkClick = (path: string) => {
+    setIsOpen(false);
+    if (path === '/#videos') {
+      const el = document.getElementById('videos');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
@@ -39,6 +55,7 @@ const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                onClick={() => handleLinkClick(link.path)}
                 className={`text-sm font-bold transition-all hover:text-[#145D31] ${
                   isActive(link.path) ? 'text-[#145D31] border-b-2 border-[#145D31] pb-1' : 'text-gray-600'
                 }`}
@@ -78,7 +95,7 @@ const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                onClick={() => setIsOpen(false)}
+                onClick={() => handleLinkClick(link.path)}
                 className={`text-base font-bold transition-colors ${
                   isActive(link.path) ? 'text-[#145D31]' : 'text-gray-600'
                 }`}

@@ -16,3 +16,16 @@ export enum TagType {
   Printing = 'طباعة شعار',
   Standard = 'مقاس قياسي'
 }
+
+export interface VideoItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  src: string;
+  duration?: string;
+  badge?: string;
+  category?: string;
+  featured?: boolean;
+}
+
